@@ -1,0 +1,46 @@
+const CACHE = "amethyst-guide-v1";
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
+self.addEventListener("fetch", e => { if(e.request.method !== "GET") return; e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => { const copy=res.clone(); caches.open(CACHE).then(c=>c.put(e.request,copy)); return res; }).catch(()=>caches.match("./index.html")))); });
+INDEPENDENT BEGINNER'S GUIDE
+Amethyst iPhone Guide
+A plain-language guide to Amethyst, IPA files, app signing, and safer troubleshooting—made to help people avoid confusing or risky installation steps.
+The basics
+Installation overview
+Stay safe
+Troubleshooting
+Official links
+First, what are we installing?
+Amethyst is an independent launcher project intended to run Minecraft: Java Edition on supported Apple devices. It is not made by Mojang or Microsoft.
+An IPA is an iOS app package. A ZIP file may simply contain an IPA. If you already have a file ending in .ipa, you do not need to convert it into an APK or another app format.
+Having an IPA file does not automatically mean iOS can install it. iOS generally requires a valid signing method and a compatible device/setup.
+Installation: the honest overview
+	1	Get the app from the project source. Use the Amethyst project's own release/build information. Check that the file is actually an .ipa, not just a web link or a ZIP you have not extracted.
+	2	Understand signing before installing. An IPA normally needs to be signed with a certificate and provisioning profile that are valid for the device and installation method. A website that only hosts an IPA does not necessarily sign it.
+	3	Check the requirements for your iOS version. Installation methods change over time. Developer Mode, pairing, certificate validity, and JIT support may be required depending on the method and app build.
+	4	Install only after checking the source. Read what a profile or certificate does before accepting it. If the purpose or owner is unclear, stop and verify it first.
+	5	Test the app. If the icon appears but the app will not open, that does not prove the installation is complete or correctly signed. Record the exact error and check the project's current troubleshooting notes.
+Important: This guide does not provide a magic one-tap installer. A webpage cannot create a legitimate Apple signing certificate or bypass Apple's signing requirements just by changing the file extension.
+Stay safe: things not to do
+	•	Do not give a third-party signing website your Apple Account password.
+	•	Do not install an unknown configuration profile, mobile device management profile, root certificate, or VPN/DNS profile just because a site tells you to.
+	•	Do not assume “no revoke,” “permanent certificate,” or “100% safe” claims are guarantees.
+	•	Do not upload private signing certificates or .p12 files to a service you do not fully trust. These can contain signing credentials.
+	•	Do not pay a site or share personal information without independently checking who operates it and what it provides.
+If you already downloaded a profile but did not install it, it has not been applied. You can remove an unwanted downloaded profile from Settings rather than installing it.
+Common problems
+“The website installed my app,” but it will not open
+A website may have hosted the IPA or started an installation attempt without signing it correctly. Check the exact app name, app size, iOS error message, and signing method. A tiny app entry or a Home Screen icon alone is not proof that the full launcher installed.
+“Can I convert the IPA into an app?”
+The IPA already is the iOS app package. The missing step is usually valid signing and installation—not converting it to another file type.
+“Can I run Java Edition after installing it?”
+Not necessarily. The launcher may have separate requirements, such as JIT support, and performance or compatibility can vary by device and iOS version. Check the current Amethyst documentation before assuming it will run.
+Check the project and Apple documentation
+Always prefer primary documentation over random download pages. These links are starting points; check their latest instructions and release notes before following any procedure.
+Amethyst iOS project
+Apple: Developer Mode
+Apple Support
+This site is an independent community guide. It is not affiliated with, endorsed by, or supported by Apple, Mojang, Microsoft, or the Amethyst developers. Project names and trademarks belong to their respective owners.
+Made to make the process clearer and safer. Always verify current compatibility before installing.
+
